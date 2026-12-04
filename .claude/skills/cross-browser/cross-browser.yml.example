@@ -20,6 +20,8 @@ on:
       browsers:
         description: "chromium,firefox,webkit (κενό = και οι τρεις)"
         required: false
+permissions:
+  contents: read  # ελάχιστα δικαιώματα του token (ιδέα από aitmpl github-actions-expert): το workflow μόνο διαβάζει τον κώδικα
 concurrency:
   group: cross-browser-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
