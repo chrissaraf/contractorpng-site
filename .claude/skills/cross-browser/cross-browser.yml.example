@@ -1,0 +1,67 @@
+# Αντίγραψε σε .github/workflows/cross-browser.yml (μόνο με ρητό «ναι» του Χρήστη, αλλαγή στο .github).
+# Ελάχιστα Actions: τρέχει ΜΟΝΟ όταν μπει η ετικέτα «crossbrowser» (μία φορά, όταν το PR είναι έτοιμο) ή χειροκίνητα, ΟΧΙ σε κάθε push.
+# Για νέο έλεγχο μετά από διορθώσεις: αφαίρεσε και ξαναβάλε την ετικέτα. Χωρίς δοκιμαστικά draft PR· μόνο οι οθόνες που άλλαξαν (PATHS).
+# Προσάρμοσε START, BASE και PATHS στην εφαρμογή. Μόνο ψεύτικα δεδομένα, ποτέ live.
+name: Cross-browser
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Μόνο οι οθόνες που άλλαξαν, χωρισμένες με κόμμα (κενό = προεπιλογή)"
+        required: false
+      ref:
+        description: "Κλάδος ή commit της εφαρμογής προς έλεγχο (κενό = ο κλάδος του workflow). Έτσι ελέγχεις PR χωρίς να πειράξεις τον κλάδο του."
+        required: false
+      e2e:
+        description: "Προαιρετικά: αρχείο e2e της εφαρμογής προς εκτέλεση (π.χ. e2e/sheet-guard.e2e.js), εκτελείται στον κλάδο του ref"
+        required: false
+      browsers:
+        description: "chromium,firefox,webkit (κενό = και οι τρεις)"
+        required: false
+permissions:
+  contents: read  # ελάχιστα δικαιώματα του token (ιδέα από aitmpl github-actions-expert): το workflow μόνο διαβάζει τον κώδικα
+concurrency:
+  group: cross-browser-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  browsers:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'crossbrowser'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      START: "PARON_DEMO=1 DATA_DIR=/tmp/cb-data PORT=8090 node server/server.js"
+      BASE: "http://127.0.0.1:8090"
+      PATHS: ${{ github.event.inputs.paths || '/demo/owner,/demo/owner#att,/demo/owner#pay,/demo/owner#set,/demo/worker' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: github.event.inputs.ref != ''
+        with:
+          ref: ${{ github.event.inputs.ref }}
+          path: target
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-1
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium firefox webkit
+      - name: Σηκώνω την εφαρμογή
+        run: |
+          cd "${{ github.event.inputs.ref != '' && 'target' || '.' }}"
+          (eval "$START" > /tmp/app.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf "$BASE/" >/dev/null && break; sleep 1; done
+      - name: e2e της εφαρμογής (προαιρετικά)
+        if: github.event.inputs.e2e != ''
+        continue-on-error: true
+        run: |
+          cd "${{ github.event.inputs.ref != '' && 'target' || '.' }}"
+          npm i --no-save playwright >/dev/null 2>&1
+          node "${{ github.event.inputs.e2e }}"
+      - name: Έλεγχος σε Chromium, Firefox, WebKit
+        run: node "$GITHUB_WORKSPACE/.claude/skills/cross-browser/check.js" --base "$BASE" --paths "$PATHS" --browsers "${{ github.event.inputs.browsers || 'chromium,firefox,webkit' }}" --out "$GITHUB_WORKSPACE/cb-out" --shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cross-browser, path: cb-out, retention-days: 7 }
