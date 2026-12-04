@@ -3,3 +3,6 @@ dist/
 .astro/
 public/erga-foto/
 src/data/gallery.json
+
+# Κιτ agents: τοπικό ημερολόγιο agents (φρουρός)
+.claude/agent-kit-activity.jsonl
