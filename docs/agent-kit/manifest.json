@@ -1,5 +1,5 @@
 {
- "version": "1.30.0",
+ "version": "1.30.1",
  "departments": [
   "product",
   "design",
@@ -139,10 +139,10 @@
   ".claude/skills/elegxos-efarmogis/audit.js": "17dffd1f7126818ab42af0a3c5b1dfa6f681b7f3aae28c17b7c323b51ba07625",
   ".claude/skills/n8n-kanones/SKILL.md": "c8dce56df0f1125520e78ca7287b65fcc665493392ee7ab36f25a7b317730939",
   ".claude/skills/n8n-kanones/lint.py": "afe86a65167de8f229703f5befa695719a6fe17c2572685a0c86e8399ddbc92f",
-  ".claude/skills/n8n-kanones/__pycache__/lint.cpython-313.pyc": "dea2baf428538c800fb9e0295e072aed9ec5593bc8b1d3bb9bb850de9e0eb97b",
+  ".claude/skills/n8n-kanones/__pycache__/lint.cpython-313.pyc": "5ce8f4f2171401695ac36bf0138bf3a6110bb8f68da7b892747d9445c7e72f67",
   ".claude/skills/poiotita-skill/SKILL.md": "e321540439c97f6d2c672a6bd335159b154cf9f0cc28ec0499db59a094a87248",
-  ".claude/skills/poiotita-skill/lint.py": "b732843a298ba59391bf0ba6d1654fa1404e3a14a8e0217b3ad60760e9aeedb2",
-  ".claude/skills/poiotita-skill/__pycache__/lint.cpython-313.pyc": "318990c074c8f864c560b44a8d4d6a6d7e5133da680a71dd2a2d592ea93761cd",
+  ".claude/skills/poiotita-skill/lint.py": "b4dd41a353d6f4554ed0951edec356cea4944f3c3bf9069fd67637b1cdf7ea09",
+  ".claude/skills/poiotita-skill/__pycache__/lint.cpython-313.pyc": "d3c43671b7e7bc667d9eed19416ad0d022f53033888c6ba1ef50cab5a372267f",
   "CLAUDE.agent-kit.md": "30becda9a46cbbc0bd2032423a338f4a96089e41efa71e4d6b3ecda84416de5b",
   "docs/agent-kit/mathisi.md": "be3893f3aa6c4728e9d941623fde9649f2ea36aa30f71e2917006fa109d92153",
   "docs/agent-kit/nea-efarmogi.md": "8eb0a8143bc3f3b0cba18eb388c3fdc24a6893af179b6c729e180e062bda72ff",

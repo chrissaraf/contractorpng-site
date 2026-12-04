@@ -3,7 +3,7 @@
 Χρήση: python3 lint.py φάκελος-skill [άλλος-φάκελος …]   (έξοδος = πλήθος ΣΦΑΛΜΑΤΩΝ· οι ΠΑΡΑΤΗΡΗΣΕΙΣ δεν μετρούν)"""
 import os, re, sys
 
-TRIGGER = re.compile(r"φόρτωσ|όταν|οταν|use when|χρησιμοποί|trigger", re.I)
+TRIGGER = re.compile(r"φόρτωσ|όταν|οταν|κάθε|ανά|πριν|μετά|use when|every|χρησιμοποί|trigger", re.I)
 TUTORIAL = re.compile(r"^#{1,4}\s*(τι είναι|what is|εισαγωγή|introduction)\b", re.I | re.M)
 NEVER = re.compile(r"\b(ποτ[έε]|μην|δεν επιτρέπεται|απαγορεύεται|never|do not|don't)\b", re.I)
 WHEN_IN_BODY = re.compile(r"^#{1,4}\s*(πότε (να )?(το )?(χρησιμοποι|φορτ)|when to use)", re.I | re.M)
@@ -38,7 +38,7 @@ def lint(folder):
         out.append(("ΠΑΡΑΤΗΡΗΣΗ", "καμία απαγόρευση («ποτέ/μην … γιατί …»): οι ειδικές παγίδες είναι η μισή αξία ενός skill"))
     if VAGUE.search(body):
         out.append(("ΠΑΡΑΤΗΡΗΣΗ", "γενικόλογη προειδοποίηση («να είσαι προσεκτικός», «best practices»): γράψε τι ακριβώς πάει στραβά και γιατί"))
-    if not re.search(r"^- \*\*\w+\d+\*\*|^\| ?\w+\d+ ?\|", body, re.M):
+    if not re.search(r"^- \*\*[A-Za-zΑ-Ωα-ω]+\d+\b|^\| ?[A-Za-zΑ-Ωα-ω]+\d+ ?\|", body, re.M):
         out.append(("ΠΑΡΑΤΗΡΗΣΗ", "κανόνες χωρίς ID (π.χ. T1, N7): δεν παραπέμπονται στις αναφορές ούτε ελέγχονται"))
     for f in sorted(os.listdir(folder)):
         if f.lower() in AUX:
