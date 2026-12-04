@@ -1,6 +1,15 @@
 {
   "hooks": {
-    "SessionStart": [
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-kit-guard.py\"",
+            "timeout": 10
+          }
+        ]
+      },
       {
         "hooks": [
           {
@@ -11,7 +20,30 @@
         ]
       }
     ],
-    "SubagentStart": [
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|Read)$|^mcp__.*__merge_pull_request$|^mcp__.*[Ss]upabase.*__|^mcp__.*[Ss]tripe.*__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-kit-guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-kit-guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
       {
         "hooks": [
           {
