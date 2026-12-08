@@ -11,6 +11,9 @@
    python3 .claude/hooks/agent-kit-learn.py add --agent <όνομα[,όνομα]|all> --rule "…" --check "…" --source user|elegktis|test|ci [--scope app|kit]
    python3 .claude/hooks/agent-kit-learn.py list [--agent <όνομα>]
    python3 .claude/hooks/agent-kit-learn.py check        (έλεγχος αρχείων μαθημάτων)
+   python3 .claude/hooks/agent-kit-learn.py repeat <id> [--task <id>]   (το ίδιο λάθος ξαναέγινε: μετρητής επαναλήψεων)
+   python3 .claude/hooks/agent-kit-learn.py synopsi      (εβδομαδιαίος συγκεντρωτής: υποψήφια προώθησης, διορθώσεις, παλιά)
+   python3 .claude/hooks/agent-kit-learn.py proothisi <id> --target hook|claude-md|skill|prompt   (καταγραφή ΜΕΤΑ από ναι του Χρήστη)
    Λογοδοσία (docs/agent-kit/logodosia.md):
    python3 .claude/hooks/agent-kit-learn.py epidoseis event --kind <είδος> --agent <όνομα> [--task <id>] [--role owner|checker] [--class S|M|L] [--budget under|over] [--checked yes|no]
    python3 .claude/hooks/agent-kit-learn.py epidoseis table | release [--today ΕΕΕΕ-ΜΜ-ΗΗ]
@@ -37,6 +40,10 @@ FORBIDDEN = [
     (re.compile(r"\d{7,}"), "μεγάλος αριθμός (ΑΦΜ/τηλέφωνο/κωδικός)"),
     (re.compile(r"(sk-[A-Za-z0-9]{8,}|eyJ[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{10,}|AKIA[A-Z0-9]{8,}|password\s*[:=])", re.I), "κλειδί ή κωδικός"),
 ]
+REPEATS = "docs/control/epanalipseis.jsonl"       # ξαναέγινε ένα μάθημα (id) ή προωθήθηκε (μόνο id, ημερομηνία, στόχος)
+CORRECTIONS = "docs/control/diorthoseis.jsonl"    # πότε διόρθωσε ο Χρήστης (μόνο ημερομηνία, ΠΟΤΕ το κείμενό του)
+PROMOTE_AT, WINDOW_DAYS, STALE_DAYS = 2, 30, 90   # ×2 σε 30 ημέρες → πρόταση προώθησης· 90 ημέρες χωρίς επανεμφάνιση → παλιό
+LESSON_LINE = re.compile(r"^- \[(\d\d/\d\d/\d{4}) · [^\]]+\] (.*?)\(id:([0-9a-f]{8})\)\s*$")
 VIVLIO = f"{KIT_DIR}/vivlio-lathon.md"            # βιβλίο λαθών της εφαρμογής (γενικευμένο, χωρίς δεδομένα)
 LEDGER = "docs/control/epidoseis.jsonl"           # γεγονότα επιδόσεων ανά agent (χωρίς δεδομένα εταιρείας)
 KINDS = {"task": "εργασία (υπεύθυνος ή ελεγκτής)", "caught": "λάθος που πιάστηκε πριν φτάσει στον Χρήστη",
@@ -45,7 +52,7 @@ KINDS = {"task": "εργασία (υπεύθυνος ή ελεγκτής)", "cau
          "checker_wrong": "ΟΚ ελεγκτή σε λάθος", "clean7": "μπόνους: 7 ημέρες χωρίς λάθος"}
 HEAVY = ("false_ready", "hidden_error")
 CORRECTION = [
-    r"λαθος", r"δεν ειναι σωστ", r"δεν δουλευ", r"δεν στεκ", r"σου (εχω )?(ξανα)?(πει|ειπα)", r"ξανα το ιδιο", r"παλι το ιδιο",
+    r"λαθο[ςσ]", r"δεν ειναι σωστ", r"δεν δουλευ", r"δεν στεκ", r"σου (το )?(εχω )?(ξανα)?(πει|ειπα)", r"ξαναπει", r"ξανα το ιδιο", r"παλι το ιδιο",
     r"κυνηγ", r"κατι δεν παει", r"χαλια", r"μην ξανα", r"να μην ξανα", r"ξανα και ξανα", r"εκνευριζ", r"δεν το ηθελα", r"οχι αυτο"]
 
 
@@ -156,7 +163,8 @@ def hook(data):
             ctx = ""  # ξένοι agents (Explore, general-purpose): δεν τους φορτώνουμε
     elif event == "UserPromptSubmit":
         p = fold(data.get("prompt", "") or "")
-        if any(re.search(x, p) for x in CORRECTION):
+        if len(p) <= 600 and any(re.search(x, p) for x in CORRECTION):  # μεγάλα μηνύματα (αναθέσεις, επικολλημένα σφάλματα) δεν είναι διορθώσεις
+            _log_correction(root)
             ctx = ("Ο χρήστης φαίνεται να διορθώνει ή να παραπονιέται. Μετά τη διόρθωση: (1) ονόμασε τη ΛΟΓΙΚΗ του λάθους και έλεγξε ΟΛΗ "
                    "την εφαρμογή για το ίδιο· (2) κατέγραψε μάθημα με `python3 .claude/hooks/agent-kit-learn.py add --agent <agent|all> "
                    "--rule \"…\" --check \"πώς ελέγχεται\" --source user` (προσθέτεις `--scope kit` αν ισχύει σε κάθε εφαρμογή)· "
@@ -167,6 +175,166 @@ def hook(data):
         return
     if ctx:
         out({"hookSpecificOutput": {"hookEventName": event, "additionalContext": ctx}})
+
+
+def _log_correction(root):
+    """Μέτρηση διόρθωσης του Χρήστη: μόνο ώρα, ποτέ το κείμενό του. Αν αποτύχει, δεν μπλοκάρει τίποτα."""
+    try:
+        _append_jsonl(root, CORRECTIONS, {"kind": "diorthosi"})
+    except Exception:
+        pass
+
+
+def _append_jsonl(root, rel, ev):
+    ev = {"at": _now(), **ev}
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps(ev, ensure_ascii=False) + "\n")
+
+
+def _read_jsonl(root, rel):
+    rows = []
+    for line in read(root, rel).splitlines():
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            pass
+    return rows
+
+
+def _today():
+    """Σημερινή ημερομηνία στην ίδια βάση (UTC) με τα γεγονότα `at`."""
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
+def _date(s):
+    return datetime.datetime.strptime(s, "%d/%m/%Y").date()
+
+
+def _at_date(ev):
+    try:
+        return datetime.datetime.strptime(ev["at"][:10], "%Y-%m-%d").date()
+    except Exception:
+        return None
+
+
+def all_lessons(root):
+    """id → {date, rule, file, app}. app=True για μαθήματα της εφαρμογής (όχι του κιτ)."""
+    res = {}
+    files = [SHARED, CANDIDATES]
+    for sub in (PER_AGENT, KIT_LESSONS):
+        d = os.path.join(root, sub)
+        if os.path.isdir(d):
+            files += [f"{sub}/{f}" for f in sorted(os.listdir(d)) if f.endswith(".md")]
+    for rel in files:
+        for line in read(root, rel).splitlines():
+            m = LESSON_LINE.match(line.strip())
+            if m and m.group(3) not in res:
+                try:
+                    res[m.group(3)] = {"date": _date(m.group(1)), "rule": m.group(2), "file": rel,
+                                       "app": not rel.startswith(KIT_LESSONS)}
+                except ValueError:
+                    pass
+    return res
+
+
+def occurrences(root, rid, lessons, rows=None):
+    """Ημερομηνίες εμφάνισης: η πρώτη (του μαθήματος) και κάθε «ξαναέγινε»."""
+    rows = _read_jsonl(root, REPEATS) if rows is None else rows
+    days = [lessons[rid]["date"]] if rid in lessons else []
+    days += [d for d in (_at_date(r) for r in rows if r.get("id") == rid and "promoted" not in r) if d]
+    return sorted(days)
+
+
+def window_count(days, today):
+    """Πόσες εμφανίσεις χωράνε σε παράθυρο 30 ημερών που τελειώνει μέσα στις τελευταίες 30 ημέρες (παλιά ζευγάρια δεν μετρούν)."""
+    days = [d for d in days if d <= today]
+    best = 0
+    for end in days:
+        if (today - end).days <= WINDOW_DAYS:
+            best = max(best, sum(1 for x in days if 0 <= (end - x).days <= WINDOW_DAYS))
+    return best
+
+
+def promoted_ids(root):
+    return {r["id"] for r in _read_jsonl(root, REPEATS) if r.get("promoted")}
+
+
+def _words(t):
+    return {w for w in re.findall(r"\w+", fold(t)) if len(w) > 3}
+
+
+def similar_to(rule, lessons):
+    """Το πιο όμοιο υπάρχον μάθημα (Jaccard ≥ 0,55), ώστε να μη χαθεί η επανάληψη επειδή το διατύπωσε αλλιώς ο agent."""
+    a, best = _words(rule), (0.0, None)
+    for rid, l in lessons.items():
+        b = _words(l["rule"])
+        if len(a) >= 4 and len(b) >= 4:
+            j = len(a & b) / len(a | b)
+            if j > best[0]:
+                best = (j, rid)
+    return best[1] if best[0] >= 0.55 else None
+
+
+def repeat_report(root, rid, lessons):
+    days = occurrences(root, rid, lessons)
+    today = _today()
+    k = window_count(days, today)
+    msg = f"Ξαναέγινε ×{len(days)} συνολικά, {k} σε {WINDOW_DAYS} ημέρες (τελευταία φορά {days[-1].strftime('%d/%m/%Y')}, id:{rid})."
+    if k >= PROMOTE_AT and rid not in promoted_ids(root):
+        msg += (f"\nΠΡΟΤΑΣΗ ΠΡΟΩΘΗΣΗΣ: το ίδιο λάθος {k} φορές σε {WINDOW_DAYS} ημέρες. Ετοίμασε ΑΚΡΙΒΕΣ diff "
+                "(φρουρός με κώδικα, CLAUDE.md, skill ή prompt) και ζήτα ναι από τον Χρήστη με κάρτα απόφασης. "
+                "Χωρίς ναι δεν αλλάζει κανόνας, skill ή hook.")
+    return msg
+
+
+def cmd_repeat(a):
+    root = project_dir()
+    lessons = all_lessons(root)
+    if a.id not in lessons:
+        sys.exit(f"Δεν υπάρχει μάθημα με id:{a.id}. Δες τα id με `list` ή στα αρχεία μαθημάτων.")
+    task = (a.task or "").strip()
+    if len(task) > 60 or violation(task):
+        sys.exit("Το --task δέχεται έως 60 χαρακτήρες, χωρίς ποσά, email ή κλειδιά (π.χ. T-12).")
+    _append_jsonl(root, REPEATS, {"id": a.id, "task": task})
+    print(repeat_report(root, a.id, lessons))
+
+
+def cmd_proothisi(a):
+    root = project_dir()
+    if a.id not in all_lessons(root):
+        sys.exit(f"Δεν υπάρχει μάθημα με id:{a.id}.")
+    _append_jsonl(root, REPEATS, {"id": a.id, "promoted": a.target})
+    print(f"Καταγράφηκε προώθηση του id:{a.id} σε {a.target}. Κάν' το ΜΟΝΟ αφού ο Χρήστης έχει πει ναι στο ακριβές diff.")
+
+
+def cmd_synopsi(a):
+    """Εβδομαδιαίος συγκεντρωτής: τι ξαναέγινε, τι αξίζει προώθηση, πόσες διορθώσεις, ποια μαθήματα παλιώνουν. Μόνο διαβάζει."""
+    root = project_dir()
+    lessons, rows, today = all_lessons(root), _read_jsonl(root, REPEATS), _today()
+    done = promoted_ids(root)
+    cand, stale = [], 0
+    for rid, l in lessons.items():
+        days = occurrences(root, rid, lessons, rows)
+        if rid not in done and window_count(days, today) >= PROMOTE_AT:
+            cand.append((len(days), rid, l))
+        if l["app"] and days and (today - days[-1]).days > STALE_DAYS:
+            stale += 1
+    print("# Συγκεντρωτής μαθημάτων (μόνο ανάγνωση)")
+    print(f"\n## Υποψήφια προώθησης (×{PROMOTE_AT}+ σε {WINDOW_DAYS} ημέρες): {len(cand)}")
+    for n, rid, l in sorted(cand, key=lambda x: -x[0])[:5]:
+        print(f"- ×{n} συνολικά, {window_count(occurrences(root, rid, lessons, rows), today)} σε {WINDOW_DAYS} ημέρες · id:{rid} · {l['rule'][:160]}")
+    if cand:
+        print("Για κάθε ένα: ακριβές diff προς τον Χρήστη με κάρτα απόφασης· μετά `proothisi <id> --target …`.")
+    weeks = {}
+    for r in _read_jsonl(root, CORRECTIONS):
+        d = _at_date(r)
+        if d and (today - d).days < 28:
+            weeks[(today - d).days // 7] = weeks.get((today - d).days // 7, 0) + 1
+    print("\n## Διορθώσεις του Χρήστη (ενδεικτικά, από regex): " + " · ".join(
+        f"{('αυτή' if w == 0 else f'−{w} εβδ.')}: {weeks.get(w, 0)}" for w in range(4)))
+    print(f"\n## Παλιώνουν: {stale} μαθήματα της εφαρμογής χωρίς επανεμφάνιση πάνω από {STALE_DAYS} ημέρες (προς αρχειοθέτηση με ναι, όχι σβήσιμο)")
 
 
 def violation(text):
@@ -218,19 +386,34 @@ def cmd_add(a):
             sys.exit(f"Άγνωστος agent «{x}». Δώσε όνομα από το {KIT_DIR}/catalog.json ή «all».")
     date = datetime.date.today().strftime("%d/%m/%Y")
     rid = norm_id(rule)
+    lessons = all_lessons(root)
+    existed = rid in lessons
+    near = None if existed or getattr(a, "new", False) else similar_to(rule, lessons)
+    if near:
+        sys.exit(f"Δεν γράφτηκε: μοιάζει με υπάρχον μάθημα id:{near} («{lessons[near]['rule'][:120]}»). "
+                 f"Αν είναι το ίδιο λάθος: `agent-kit-learn.py repeat {near}`. Αν είναι διαφορετικό: ξανατρέξε με --new.")
     body = f"{rule}" + (f" — έλεγχος: {check}" if check else "")
     line = f"- [{date} · {a.source}] {body} (id:{rid})"
-    written = []
+    written, existed_in_target = [], False
     for x in agents:
         path = os.path.join(root, SHARED if x == "all" else f"{PER_AGENT}/{x}.md")
         if add_line(path, line, rid):
             written.append(os.path.relpath(path, root))
+        else:
+            existed_in_target = True
     if a.scope == "kit":
         cline = f"- [{date} · {a.source}] agent={','.join(agents)} · {body} (id:{rid})"
         cpath = os.path.join(root, CANDIDATES)
         if add_line(cpath, cline, rid):
             written.append(CANDIDATES)
-    print("Γράφτηκε: " + ", ".join(written) if written else "Υπάρχει ήδη (ίδιο μάθημα): δεν γράφτηκε τίποτα.")
+    print("Γράφτηκε: " + ", ".join(written) if written else "Υπάρχει ήδη (ίδιο μάθημα): δεν γράφτηκε νέα γραμμή.")
+    if existed_in_target:
+        days = occurrences(root, rid, lessons)
+        if days and days[-1] >= _today():
+            print("Ήδη καταγεγραμμένο σήμερα: δεν μετρήθηκε ως επανάληψη. Αν ο Χρήστης το ξαναείπε, `repeat <id>`.")
+        else:
+            _append_jsonl(root, REPEATS, {"id": rid})
+            print(repeat_report(root, rid, lessons))
 
 
 def cmd_list(a):
@@ -411,7 +594,7 @@ def cmd_vclose(a):
     why = violation(a.test)
     if why:
         sys.exit(f"Το τεστ περιέχει {why}: μόνο γνώση, ποτέ δεδομένα.")
-    ns = argparse.Namespace(agent=a.agent, rule=a.rule, check=a.check or a.test, source="xristos", scope=a.scope)
+    ns = argparse.Namespace(agent=a.agent, rule=a.rule, check=a.check or a.test, source="xristos", scope=a.scope, new=True)
     cmd_add(ns)
     rid = norm_id(a.rule)
     text = rx.sub(lambda m: f"{m.group(1)} · ΚΛΕΙΣΤΟ{m.group(2)} · μάθημα: id:{rid} · τεστ: {a.test.strip()}", text, count=1)
@@ -424,9 +607,12 @@ def cli(argv):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("add"); p.add_argument("--agent", required=True); p.add_argument("--rule", required=True)
     p.add_argument("--check", default=""); p.add_argument("--source", default="user", choices=["user", "xristos", "elegktis", "test", "ci", "reviewer", "reality-checker"])
-    p.add_argument("--scope", default="app", choices=["app", "kit"]); p.set_defaults(fn=cmd_add)
+    p.add_argument("--scope", default="app", choices=["app", "kit"]); p.add_argument("--new", action="store_true"); p.set_defaults(fn=cmd_add)
     p = sub.add_parser("list"); p.add_argument("--agent", default=""); p.set_defaults(fn=cmd_list)
     p = sub.add_parser("check"); p.set_defaults(fn=cmd_check)
+    p = sub.add_parser("repeat"); p.add_argument("id"); p.add_argument("--task", default=""); p.set_defaults(fn=cmd_repeat)
+    p = sub.add_parser("synopsi"); p.set_defaults(fn=cmd_synopsi)
+    p = sub.add_parser("proothisi"); p.add_argument("id"); p.add_argument("--target", required=True, choices=["hook", "claude-md", "skill", "prompt"]); p.set_defaults(fn=cmd_proothisi)
     ep = sub.add_parser("epidoseis").add_subparsers(dest="sub", required=True)
     p = ep.add_parser("event"); p.add_argument("--kind", required=True); p.add_argument("--agent", required=True)
     p.add_argument("--task", default=""); p.add_argument("--role", default="owner", choices=["owner", "checker"])
