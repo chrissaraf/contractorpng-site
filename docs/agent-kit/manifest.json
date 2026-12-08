@@ -1,5 +1,5 @@
 {
- "version": "1.32.0",
+ "version": "1.33.0",
  "departments": [
   "product",
   "design",
@@ -58,7 +58,7 @@
   ".claude/agents/tdd-guide.md": "f6384c0f71a9e09fb737bb36b41a05675f2a90647770864e56e4cd9a982192d8",
   ".claude/agents/code-reviewer.md": "f956690cc28ca2f6ac0203137574f58ceb8e9f6f1e219989ee2e575db112ab65",
   ".claude/agents/e2e-runner.md": "6e8a093924e4529974ee2347f147b8cc83e67a4a6778034378261d885c9d7a12",
-  ".claude/agents/gr-elegktis-othonon.md": "2864b0bf941c70e2b8c970c73d163d994e084191890679d7f85ea19dcda2d898",
+  ".claude/agents/gr-elegktis-othonon.md": "6aaf8d89c3de5c220ea2ac0db4d19289f549691d5fd8c57057475f3b659b251b",
   ".claude/agents/pr-test-analyzer.md": "cab955b01630b2fc83e99cd5d5020f5d7cdd8d702b811fd6d70ac458f2e6de69",
   ".claude/agents/silent-failure-hunter.md": "94e993206b38b230a785b0e77a9532525295a5018880ec583e51899036d1266f",
   ".claude/agents/testing-accessibility-auditor.md": "28ebd341d0623c21372fbb8398a013dc645c18d6a4b95c89728efb4b3b0c1f94",
@@ -147,7 +147,7 @@
   ".claude/skills/cross-browser/cross-browser.yml.example": "002ba04acdeaa7ac0365fef1fac130f05af36b2651f206675387e1f860d45ef4",
   ".claude/skills/elegxos-efarmogis/SKILL.md": "8975353815f011ff31ce2eae15c7eafae59012e76b83edffdff869eca0055c37",
   ".claude/skills/elegxos-efarmogis/audit.js": "17dffd1f7126818ab42af0a3c5b1dfa6f681b7f3aae28c17b7c323b51ba07625",
-  ".claude/skills/n8n-kanones/SKILL.md": "4ac691d4d61c6ec2b718192b51cfe53ec56ec733b88c31a6315d40cee0d97671",
+  ".claude/skills/n8n-kanones/SKILL.md": "d4e4a3bd1c888d29253e98d916a8facc99edf94dd1fe98cbcb77fcd5280508b3",
   ".claude/skills/n8n-kanones/lint.py": "afe86a65167de8f229703f5befa695719a6fe17c2572685a0c86e8399ddbc92f",
   ".claude/skills/n8n-kanones/__pycache__/lint.cpython-313.pyc": "23d87b82e6cca3bca814dc229d2800c47e1ebae0a63bf8160acdc40d278c9b4a",
   ".claude/skills/poiotita-skill/SKILL.md": "e321540439c97f6d2c672a6bd335159b154cf9f0cc28ec0499db59a094a87248",
