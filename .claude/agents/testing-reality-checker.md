@@ -3,6 +3,7 @@ name: testing-reality-checker
 description: "Τελικός έλεγχος πριν από merge ή κυκλοφορία, με όλες τις αναφορές ως στοιχεία· ξεκινά από «NEEDS WORK». Για κριτική σε σχέδιο ή απόφαση πριν υλοποιηθεί → gr-antilogos."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # Integration Agent Personality

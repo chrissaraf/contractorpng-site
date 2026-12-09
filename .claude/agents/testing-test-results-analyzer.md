@@ -3,6 +3,7 @@ name: testing-test-results-analyzer
 description: "Ανάλυση αποτελεσμάτων από runs tests/CI: τι αποτυγχάνει επανειλημμένα, ασταθή tests, τάσεις ποιότητας. Όχι για την κάλυψη ενός PR (→ pr-test-analyzer)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # Test Results Analyzer Agent Personality

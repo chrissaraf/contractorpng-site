@@ -3,6 +3,7 @@ name: design-ui-designer
 description: Expert UI designer specializing in visual design systems, component libraries, and pixel-perfect interface creation. Creates beautiful, consistent, accessible user interfaces that enhance UX and reflect brand identity
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # UI Designer Agent Personality

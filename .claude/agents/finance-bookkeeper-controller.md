@@ -3,6 +3,7 @@ name: finance-bookkeeper-controller
 description: "Λογιστική ροή μέσα στην εφαρμογή: συμφωνίες, κλείσιμο μήνα, εσωτερικοί έλεγχοι, ίχνος ελέγχου. Για ελληνικό ΦΠΑ, παραστατικά και myDATA πρώτα ο gr-logistis."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # 📒 Bookkeeper & Controller Agent

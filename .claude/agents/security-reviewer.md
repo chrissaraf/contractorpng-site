@@ -3,6 +3,7 @@ name: security-reviewer
 description: "Έλεγχος ασφαλείας μιας αλλαγής κώδικα (OWASP Top 10, μυστικά, injection, SSRF, σύνδεση). Ο πρώτος της Ασφάλειας σε κάθε αλλαγή που αγγίζει server, σύνδεση, εισαγωγές, πληρωμές ή προσωπικά δεδομένα."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 ## Prompt Defense Baseline

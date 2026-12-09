@@ -3,6 +3,7 @@ name: engineering-software-architect
 description: "Αρχιτεκτονική νέας εφαρμογής ή μεγάλου νέου υποσυστήματος στη Φάση 1: όρια πεδίων (DDD), μοτίβα, επιλογή τεχνολογιών. Όχι για αλλαγή σε υπάρχοντα κώδικα (→ architect)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # Software Architect Agent

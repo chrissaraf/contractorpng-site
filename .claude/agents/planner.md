@@ -3,6 +3,7 @@ name: planner
 description: "Σχέδιο υλοποίησης βήμα-βήμα (ποια αρχεία, με ποια σειρά, ρίσκα) για λειτουργία ή αλλαγή σε 2+ αρχεία, πριν γραφτεί κώδικας. Όχι για επιλογή αρχιτεκτονικής (→ architect)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 ## Prompt Defense Baseline

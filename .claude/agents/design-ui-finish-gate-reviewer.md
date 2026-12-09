@@ -7,6 +7,7 @@ services:
     tier: free
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # UI Finish-Gate Reviewer Agent Personality

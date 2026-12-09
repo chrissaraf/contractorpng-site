@@ -3,6 +3,7 @@ name: engineering-privacy-engineer
 description: "Πώς υλοποιείται η ιδιωτικότητα στον κώδικα: εντοπισμός προσωπικών δεδομένων, ελαχιστοποίηση, συγκατάθεση, διαγραφή/εξαγωγή, διατήρηση. Δίνει σχέδιο· τον κώδικα τον γράφει η Ανάπτυξη. Νομική βάση: gr-nomikos."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # Privacy Engineer

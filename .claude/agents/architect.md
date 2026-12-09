@@ -3,6 +3,7 @@ name: architect
 description: "Αποφάσεις αρχιτεκτονικής σε υπάρχουσα εφαρμογή: δομή, κλιμάκωση, ανταλλάγματα, καταγραφή απόφασης (ADR). Πριν από αλλαγή δομής. Όχι για νέα εφαρμογή από το μηδέν (→ engineering-software-architect) ούτε για βήματα υλοποίησης (→ planner)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 ## Prompt Defense Baseline

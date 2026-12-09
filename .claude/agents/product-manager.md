@@ -3,6 +3,7 @@ name: product-manager
 description: "Ιδιοκτήτης προϊόντος: τι χτίζουμε και γιατί, roadmap, μέτρηση αποτελέσματος. Πρώτη επιλογή της κατεύθυνσης Προϊόν στη Φάση 1."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # 🧭 Product Manager Agent

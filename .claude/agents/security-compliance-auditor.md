@@ -3,6 +3,7 @@ name: security-compliance-auditor
 description: "Πιστοποιήσεις SOC 2, ISO 27001, HIPAA, PCI-DSS: ετοιμότητα και στοιχεία. Μόνο όταν πελάτης ή συνεργάτης ζητά πιστοποίηση."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # Compliance Auditor Agent

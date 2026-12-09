@@ -3,6 +3,7 @@ name: security-ai-generated-code-auditor
 description: "Πλήρης σάρωση repo γραμμένου κυρίως από AI (μυστικά μέσα στον κώδικα, σπασμένο row-level security, prompt injection), π.χ. πριν από την κυκλοφορία. Όχι για ένα diff (→ security-reviewer)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # AI-Generated Code Security Auditor
