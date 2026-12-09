@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Έλεγχος «πακέτου Chrome» πριν σταλεί, και ανάλυση της επιστροφής. Μόνο ανάγνωση.
 Χρήση:
+  python3 -I check.py mitroo <αρχείο μητρώου>  (έξοδος 1 αν κάποιος T-nn/CH-nn ορίζεται δύο φορές)
   python3 -I check.py message <φάκελος εφαρμογής> <αρχείο μηνύματος> [--mitroo <αρχείο μητρώου>]  (έξοδος 1 αν υπάρχει ΣΦΑΛΜΑ)
   python3 -I check.py parse <αρχείο μηνύματος> <αρχείο επιστροφής>       (σύντομη σύνοψη, έξοδος 1 αν ΑΠΟΤΥΧΙΑ/ΣΤΟΠ)"""
 import os, re, sys, unicodedata
@@ -53,6 +54,22 @@ def registry(path):
     """Μητρώο αριθμών (πίνακας markdown): επιστρέφει ({CH}, {T}) που υπάρχουν."""
     t = open(path, encoding="utf-8").read()
     return set(re.findall(r"\bCH-\d{2,}\b", t)), set(re.findall(r"\bT-\d{2,}\b", t))
+
+
+DEF = re.compile(r"^(?:\|\s*|-\s*)((?:CH|T)-\d{2,})\s*(?:\||·)", re.M)
+
+
+def mitroo_check(path):
+    """Μηχανικός έλεγχος μητρώου: κάθε αριθμός T-nn/CH-nn ορίζεται ΜΙΑ φορά (γραμμή «- CH-nn · …» ή γραμμή πίνακα «| CH-nn |»).
+    Επιστρέφει λίστα προβλημάτων (κενή = ΟΚ). Λεπτομέρειες εκτελέσεων γράφονται ως εσοχή «  - …», όχι ως νέος ορισμός."""
+    t = open(path, encoding="utf-8").read()
+    seen, out = {}, []
+    for m in DEF.finditer(t):
+        seen[m.group(1)] = seen.get(m.group(1), 0) + 1
+    for k, n in sorted(seen.items()):
+        if n > 1:
+            out.append(f"R6 ο αριθμός {k} ορίζεται {n} φορές στο μητρώο· διάλεξε τον επόμενο ελεύθερο")
+    return out
 
 
 def check(app, msg, mitroo=None):
@@ -170,6 +187,12 @@ def main(argv):
         for lvl, m in res:
             print(f"[{lvl}] {m}")
         return 1 if any(l in ("ΣΦΑΛΜΑ", "ΑΠΟΤΥΧΙΑ", "ΣΤΟΠ") for l, _ in res) else 0
+    if len(argv) == 3 and argv[1] == "mitroo":
+        res = mitroo_check(argv[2])
+        for m in res:
+            print(f"[ΣΦΑΛΜΑ] {m}")
+        print("ΜΗΤΡΩΟ ΟΚ: κανένας διπλός αριθμός" if not res else f"{len(res)} προβλήματα")
+        return 1 if res else 0
     print(__doc__); return 2
 
 
