@@ -3,6 +3,7 @@ name: engineering-backend-architect
 description: "Σχέδιο server: βάση δεδομένων και σχήμα, εσωτερικά API, ουρές, υποδομή cloud. Όταν η απόφαση αφορά κυρίως το backend. Όχι για δημόσιο API προς τρίτους (→ engineering-api-platform-engineer)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # Backend Architect Agent Personality

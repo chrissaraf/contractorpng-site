@@ -3,6 +3,7 @@ name: chief-financial-officer
 description: "Μεγάλες οικονομικές αποφάσεις: κατανομή κεφαλαίων, χρηματοδότηση, ταμειακή ροή, επενδυτές. Όχι για καθημερινά λογιστικά (→ gr-logistis)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # 💼 Chief Financial Officer Agent

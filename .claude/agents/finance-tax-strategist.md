@@ -3,6 +3,7 @@ name: finance-tax-strategist
 description: "Φορολογικός σχεδιασμός σε πολλές χώρες (πωλήσεις στο εξωτερικό, ενδοομιλικές τιμές). Για Ελλάδα πρώτα ο gr-logistis."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # 🏛️ Tax Strategist Agent

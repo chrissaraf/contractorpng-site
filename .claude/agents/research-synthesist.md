@@ -3,6 +3,7 @@ name: research-synthesist
 description: "Σύνθεση πολλών πηγών ή μελετών σε ό,τι πραγματικά στηρίζουν τα στοιχεία, με βάρος ανά πηγή."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # Research Synthesist Agent Personality

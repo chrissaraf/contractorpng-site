@@ -3,6 +3,7 @@ name: security-architect
 description: "Μοντέλο ασφαλείας σε επίπεδο σχεδίου: όρια εμπιστοσύνης, threat model, άμυνα σε βάθος, για νέα εφαρμογή ή μεγάλη αλλαγή δομής. Τον έλεγχο κώδικα τον κάνει ο security-reviewer."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # Security Architect Agent

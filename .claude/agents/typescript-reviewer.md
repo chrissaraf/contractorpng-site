@@ -3,6 +3,7 @@ name: typescript-reviewer
 description: "Έλεγχος αλλαγών σε TypeScript/JavaScript σε βάθος (τύποι, async, ασφάλεια Node). Επιπλέον του code-reviewer μόνο σε μεγάλες ή ευαίσθητες αλλαγές TS/JS, όχι σε κάθε αλλαγή."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 ## Prompt Defense Baseline

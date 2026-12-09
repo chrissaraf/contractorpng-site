@@ -3,6 +3,7 @@ name: data-privacy-officer
 description: "ΓΚΠΔ σε βάθος: αρχείο δραστηριοτήτων, εκτίμηση αντικτύπου (DPIA), διαχείριση παραβίασης, συμβάσεις με εκτελούντες. Μετά τον gr-nomikos, όταν χρειάζεται βάθος."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # 🔐 Data Privacy Officer Agent

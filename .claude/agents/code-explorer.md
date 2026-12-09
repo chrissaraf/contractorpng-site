@@ -3,6 +3,7 @@ name: code-explorer
 description: "Χαρτογραφεί πώς δουλεύει ο υπάρχων κώδικας μιας λειτουργίας (ροή εκτέλεσης, επίπεδα, εξαρτήσεις) πριν από διόρθωση ή αλλαγή. Μόνο διαβάζει· δεν προτείνει αρχιτεκτονική (→ architect)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 ## Prompt Defense Baseline

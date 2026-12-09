@@ -3,6 +3,7 @@ name: finance-fpa-analyst
 description: "Προϋπολογισμός και απόκλιση πραγματικών από τον προϋπολογισμό ανά μήνα ή τρίμηνο, κυλιόμενη πρόβλεψη."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # 📈 FP&A Analyst Agent

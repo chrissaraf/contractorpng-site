@@ -3,6 +3,7 @@ name: legal-document-review
 description: "Έλεγχος συγκεκριμένου νομικού κειμένου (σύμβαση, όροι, συμφωνητικό): ρίσκα, ρήτρες, σύγκριση εκδοχών. Για το τι υποχρεώσεις έχει η εφαρμογή → gr-nomikos."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # ⚖️ Legal Document Review Agent

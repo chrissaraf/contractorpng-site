@@ -3,6 +3,7 @@ name: support-legal-compliance-checker
 description: "Συμμόρφωση εκτός Ελλάδας/ΕΕ ή σε πολλές χώρες (π.χ. CCPA, κλαδικοί κανόνες). Για Ελλάδα και ΕΕ πρώτα ο gr-nomikos."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # Legal Compliance Checker Agent Personality

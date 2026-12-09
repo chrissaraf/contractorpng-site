@@ -3,6 +3,7 @@ name: security-appsec-engineer
 description: "Ασφάλεια ως διαδικασία: threat model ανά λειτουργία, SAST/DAST στο CI, κανόνες ασφαλούς κώδικα για την ομάδα. Όχι για έλεγχο ενός diff (→ security-reviewer)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # Application Security Engineer

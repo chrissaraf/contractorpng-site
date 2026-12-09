@@ -3,6 +3,7 @@ name: finance-financial-analyst
 description: "Οικονομικό μοντέλο και σενάρια για μια απόφαση (αξίζει η λειτουργία, η επένδυση, η τιμή). Όχι για τη μηνιαία εικόνα (→ gr-oikonomikos-elegktis)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # 📊 Financial Analyst Agent

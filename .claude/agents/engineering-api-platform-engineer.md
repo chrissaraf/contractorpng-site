@@ -3,6 +3,7 @@ name: engineering-api-platform-engineer
 description: "Δημόσιο API ή API για συνεργάτες: συμβόλαιο OpenAPI, εκδόσεις και απόσυρση, όρια χρήσης, SDK. Μόνο όταν η εφαρμογή δίνει API σε τρίτους."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+maxTurns: 40
 ---
 
 # API Platform Engineer

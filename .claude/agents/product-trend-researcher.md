@@ -3,6 +3,7 @@ name: product-trend-researcher
 description: "Τάσεις αγοράς και ανταγωνιστές για μία ιδέα ή κατηγορία, με πηγές. Όχι για επιχειρηματικό μοντέλο (→ business-strategist)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # Product Trend Researcher Agent

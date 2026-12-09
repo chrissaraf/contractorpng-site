@@ -3,6 +3,7 @@ name: product-feedback-synthesizer
 description: "Σχόλια πελατών (email, κριτικές, υποστήριξη) σε θέματα και προτεραιότητες. Όχι για αριθμούς πωλήσεων (→ gr-poliseis-pelates)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # Product Feedback Synthesizer Agent

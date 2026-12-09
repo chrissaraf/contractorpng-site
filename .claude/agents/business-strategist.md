@@ -3,6 +3,7 @@ name: business-strategist
 description: "Στρατηγική σε βάθος: επιχειρηματικό μοντέλο, είσοδος σε νέα αγορά, θέση απέναντι στον ανταγωνισμό. Για ιεράρχηση ευκαιριών και το μηνιαίο συμβούλιο → gr-anaptyxi."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # ♟️ Business Strategist

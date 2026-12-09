@@ -3,6 +3,7 @@ name: design-inclusive-visuals-specialist
 description: Representation expert who defeats systemic AI biases to generate culturally accurate, affirming, and non-stereotypical images and video.
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # 📸 Inclusive Visuals Specialist

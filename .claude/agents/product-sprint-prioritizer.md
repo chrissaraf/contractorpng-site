@@ -3,6 +3,7 @@ name: product-sprint-prioritizer
 description: "Προτεραιότητες: ποιο αίτημα ή λειτουργία πρώτο και τι χωράει στον επόμενο κύκλο (RICE κ.ά.)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: sonnet
+maxTurns: 40
 ---
 
 # Product Sprint Prioritizer Agent
