@@ -299,7 +299,7 @@ merge PR και αλλαγή σε αρχεία μυστικών (`.env`, κλε�
 - Γράφουν αρχεία: Ανάπτυξη (κώδικας, tests), Τεκμηρίωση (README, docs), `e2e-runner` (μόνο `e2e/`). Όλοι οι άλλοι agents μόνο διαβάζουν. Ο συντονιστής γράφει `CLAUDE*.md`, `.claude/`, `docs/brief/`, `docs/reports/`, `docs/control/`, μαθήματα. Deploy, CI, μυστικά: μόνο με ρητή εντολή.
 - Κάθε agent τελειώνει με αναφορά· ο συντονιστής την αποθηκεύει στο `docs/reports/<agent>/<ΕΕΕΕ-ΜΜ-ΗΗ>.md`, χωρίς προσωπικά ή οικονομικά δεδομένα.
 - Κόστος: καμία εκκίνηση agent «για σιγουριά». Όταν το context περάσει ~150 χιλ. tokens, σύνοψη σε αρχείο και νέα συνεδρία· κάθε νέο θέμα σε νέα συνεδρία· μεγάλη έρευνα πάει σε agent και επιστρέφει μόνο το συμπέρασμα· μεγάλα αρχεία διαβάζονται κατά κομμάτια. Το hook `agent-kit-context.py` προειδοποιεί στα ~120k και ζητά handoff στα ~150k tokens (`AGENT_KIT_CONTEXT=off` το σβήνει).
-- Βιβλία πλατφορμών: πολλές πλατφόρμες → skill `odigos-systimaton` (δρομολογητής), ύστερα `n8n-odigos-systimatos`, `make-odigos`, `google-workspace-odigos`, `mydata-odigos`, `odigos-oikosystimatos`. Έλεγχος ρυθμίσεων/MCP/hooks: `elegxos-rythmiseon`.
+- Βιβλία πλατφορμών: πολλές πλατφόρμες → skill `odigos-systimaton` (δρομολογητής), ύστερα `n8n-odigos-systimatos`, `make-odigos`, `google-workspace-odigos`, `mydata-odigos`, `odigos-oikosystimatos`. Έλεγχος ρυθμίσεων/MCP/hooks: `elegxos-rythmiseon`. Αλλαγή βιβλίου = skill λογαριασμού (propose_skills) ΚΑΙ αντίγραφο κιτ στην ίδια κίνηση· έλεγχος `python3 tools/skills_drift.py` (στο repo agent-kit).
 
 ### Επικοινωνία με τον χρήστη (διαβάζει από κινητό)
 1. **Πρώτη γραμμή = αποτέλεσμα ή ερώτηση.** Αν θέλει κάτι από αυτόν: «**Χρειάζομαι από σένα:** …». Αλλιώς: «Τίποτα από σένα, προχωράω».
