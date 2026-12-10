@@ -27,6 +27,18 @@ def lint(folder):
             out.append(("ΣΦΑΛΜΑ", "το description δεν λέει ΠΟΤΕ φορτώνεται (π.χ. «Φόρτωσέ το όταν …»)· το σώμα διαβάζεται μόνο ΑΦΟΥ φορτωθεί"))
         if len(desc) < 70:
             out.append(("ΠΑΡΑΤΗΡΗΣΗ", f"πολύ σύντομο description ({len(desc)} χαρ.): πρόσθεσε τις καταστάσεις και τις λέξεις που θα το ενεργοποιούν"))
+    # Επίσημα όρια (platform.claude.com, agent-skills best-practices, 10/12/2026)
+    name = re.search(r"^name:\s*(.+?)\s*$", fm.group(1), re.M).group(1).strip("\"'") if fm and re.search(r"^name:\s*\S", fm.group(1), re.M) else ""
+    if name and (len(name) > 64 or not re.fullmatch(r"[a-z0-9-]+", name)):
+        out.append(("ΣΦΑΛΜΑ", f"όνομα «{name}»: μέχρι 64 χαρακτήρες, μόνο a-z, 0-9 και παύλες"))
+    if name and re.search(r"claude|anthropic", name):
+        out.append(("ΣΦΑΛΜΑ", f"όνομα «{name}»: οι λέξεις claude/anthropic είναι δεσμευμένες"))
+    if len(desc) > 1024:
+        out.append(("ΣΦΑΛΜΑ", f"description {len(desc)} χαρ.: το όριο είναι 1.024"))
+    if re.search(r"<[A-Za-z/][^>]*>", desc) or (name and re.search(r"<[A-Za-z/][^>]*>", name)):
+        out.append(("ΣΦΑΛΜΑ", "XML tags (<...>) στο name ή description δεν επιτρέπονται"))
+    if len(body.splitlines()) > 500:
+        out.append(("ΣΦΑΛΜΑ", f"σώμα {len(body.splitlines())} γραμμές: το όριο είναι 500· πέρνα το υπόλοιπο σε αρχεία αναφοράς"))
     if WHEN_IN_BODY.search(body):
         out.append(("ΣΦΑΛΜΑ", "ενότητα «Πότε να χρησιμοποιηθεί» μέσα στο σώμα: πήγαινέ την στο description (διαβάζεται πριν φορτωθεί το skill)"))
     if TUTORIAL.search(body):
