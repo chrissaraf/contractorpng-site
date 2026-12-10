@@ -23,9 +23,9 @@ jobs:
         run: |
           if [ -z "$T" ]; then echo "Λείπει το μυστικό AGENT_KIT_TOKEN· παραλείπεται." >> "$GITHUB_STEP_SUMMARY"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.key.outputs.ok == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - if: steps.key.outputs.ok == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: chrissaraf/agent-kit
           token: ${{ secrets.AGENT_KIT_TOKEN }}
